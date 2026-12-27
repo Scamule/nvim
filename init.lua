@@ -25,6 +25,30 @@ vim.opt.wrap = true
 vim.opt.linebreak = true
 vim.opt.list = false
 
+---- Fold options
+vim.opt.foldopen = { "hor", "search" }
+vim.opt.viewoptions = { "folds", "cursor" }
+local view_group = vim.api.nvim_create_augroup("RememberFolds", { clear = true })
+vim.api.nvim_create_autocmd("BufWinLeave", {
+  group = view_group,
+  pattern = "*.*",
+  callback = function()
+    if vim.bo.buftype == "" then
+      vim.cmd("silent! mkview")
+    end
+  end,
+})
+
+vim.api.nvim_create_autocmd("BufWinEnter", {
+  group = view_group,
+  pattern = "*.*",
+  callback = function()
+    if vim.bo.buftype == "" then
+      vim.cmd("silent! loadview")
+    end
+  end,
+})
+
 ---- Runtime path stuff
 vim.opt.rtp:append("/Users/samhigh/.local/share/nvim/site/")
 
@@ -56,7 +80,7 @@ vim.g.markdown_recommended_style = 0
 ---- Templates for different files types
 config_directory = vim.fn.stdpath("config")
 --- Creates template for given file extension
----@param extension string the extension to add the template for
+--- @param extension string the extension to add the template for
 local function load_template(extension)
   vim.api.nvim_create_autocmd("BufNewFile", {
     pattern = "*" .. extension,

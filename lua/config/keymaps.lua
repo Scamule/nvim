@@ -14,6 +14,17 @@ vim.keymap.set("n", "<C-u>", "<C-u>zz", { desc = "Centers cursor when moving up"
 -- File explorer command
 vim.keymap.set("n", "<LEADER>p", "<CMD>Ex<CR>", { desc = "Opens file explorer" })
 
+-- Virtual edit
+vim.keymap.set("n", "<LEADER>v", function ()
+  if vim.o.virtualedit == "all" then
+    vim.o.virtualedit = "none"
+    print("virtualedit: none")
+  else
+    vim.o.virtualedit = "all"
+    print("virtualedit: all")
+  end
+end, { desc = "Toggles floating the cursor in whitespace" })
+
 -- Terminal commands
 -- vim.keymap.set("t", "<C-q>", "<C-\\><C-n>", { desc = "Exit terminal mode" })
 -- vim.keymap.set("t", "<C-w>", "<C-\\><C-n><C-w>", { desc = "Window swapping from terminal" })
